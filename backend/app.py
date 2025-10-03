@@ -1,14 +1,28 @@
-from flask import Flask,jsonify
+from flask import Flask, request, jsonify
 
-app = Flask('__name__')
 
-@app.route('/')
-def home():
-    return "Welcome to Backend Flask application"
+app = Flask(__name__)
 
-@app.route('/api')
-def data():
-    return jsonify({"message": "Hello from Flask"})
+stored_data=[]
 
-if __name__== '__main__':
-    app.run(port=5000, host='0.0.0.0', debug=True)
+@app.route('/api/submit', methods=['POST'])
+def submit():
+    data = request.json
+    name = data.get('name')
+    phno = data.get('phno')
+    address=data.get('address')
+    stored_data.append({
+        "name":name,
+        "phno":phno,
+        "address": address
+    }) 
+    # Process logic
+    print(f"Received: {name}, {phno}, {address}")
+
+    return jsonify({"message": f"Hello {name}, Payment received successfully...OREDR PLACED!!!"})
+@app.route('/data', methods=['GET'])
+def form_data():
+
+    return jsonify(stored_data)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8000, debug=True)
