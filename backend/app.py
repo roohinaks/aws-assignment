@@ -19,7 +19,7 @@ def submit():
     # Process logic
     print(f"Received: {name}, {phno}, {address}")
 
-    return jsonify({"message": f"Hello {name}, Payment received successfully...OREDR PLACED!!!"})
+    return jsonify({"message": f"Hello {name}, Payment received successfully...ORDER PLACED!!!"})
 @app.route('/data', methods=['GET'])
 def form_data():
 
